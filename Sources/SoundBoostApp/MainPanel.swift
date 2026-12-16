@@ -12,7 +12,6 @@ struct MainPanel: View {
     static let headerIconSize: CGFloat = 30
 
     @Bindable var model: AppModel
-    @State private var tab = PanelTab.sound
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -21,7 +20,7 @@ struct MainPanel: View {
             if model.settings.zenMode {
                 ZenPanel(model: model)
             } else {
-                Picker("", selection: $tab) {
+                Picker("Section", selection: $model.panelTab) {
                     ForEach(PanelTab.allCases) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
                 }
                 .pickerStyle(.segmented)
@@ -41,7 +40,7 @@ struct MainPanel: View {
     }
 
     @ViewBuilder private var content: some View {
-        switch tab {
+        switch model.panelTab {
         case .sound: SoundTab(model: model)
         case .effects: EffectsSection(model: model).disabled(!model.settings.enabled)
         case .apps: AppsTab(model: model).disabled(!model.settings.enabled)
@@ -55,7 +54,7 @@ struct MainPanel: View {
             Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: Self.headerIconSize, height: Self.headerIconSize)
             Text("SoundBoost").font(.title2.bold())
             Spacer()
-            Picker("", selection: $model.settings.zenMode) {
+            Picker("View", selection: $model.settings.zenMode) {
                 Text("Zen").tag(true)
                 Text("Advanced").tag(false)
             }

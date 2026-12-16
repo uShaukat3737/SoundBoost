@@ -47,3 +47,20 @@ import Testing
         .preamp, .output, .nightMode, .ambience, .spatial, .width, .reverb, .delay, .clarity, .multiband, .pitch, .balance,
     ])
 }
+
+@Test func zenMovingIgnoresACardThatIsNotInTheList() {
+    let start: [ZenCard] = [.boost, .equalizer, .output]
+    #expect(ZenLayout.moving(.reverb, by: -1, in: start) == start)
+}
+
+@Test func zenMovingStopsAtTheEnds() {
+    let start: [ZenCard] = [.boost, .equalizer, .output]
+    #expect(ZenLayout.moving(.boost, by: -1, in: start) == start)
+    #expect(ZenLayout.moving(.output, by: 1, in: start) == start)
+}
+
+@Test func zenMovingSwapsWithTheNeighbour() {
+    let start: [ZenCard] = [.boost, .equalizer, .output]
+    #expect(ZenLayout.moving(.equalizer, by: -1, in: start) == [.equalizer, .boost, .output])
+    #expect(ZenLayout.moving(.equalizer, by: 1, in: start) == [.boost, .output, .equalizer])
+}

@@ -57,7 +57,6 @@
 "Hotkeys" = "Sneltoetsen";
 "Show on-screen overlay" = "Toon melding op scherm";
 "Play a sound when a hotkey is used" = "Speel geluid af bij gebruik van een sneltoets";
-"Shortcuts in red are already used by another app." = "Rode toetscombinaties worden al door een andere app gebruikt.";
 "Uninstall SoundBoost…" = "Verwijder SoundBoost…";
 "Version %@" = "Versie %@";
 "Turn SoundBoost on/off" = "SoundBoost aan/uit";
@@ -155,5 +154,16 @@
 "Customize…" = "Pas aan…";
 
 /* Zen layout */
-"Fold" = "Klap in";
-"Unfold" = "Klap uit";
+
+/* UI review */
+"Section" = "Onderdeel";
+"View" = "Weergave";
+"Bands" = "Banden";
+"Speakers" = "Luidsprekers";
+"Delete preset \"%@\"?" = "Voorinstelling \"%@\" verwijderen?";
+"Delete profile \"%@\"?" = "Profiel \"%@\" verwijderen?";
+"Already used by another app" = "Al in gebruik door een andere app";
+"Shortcuts marked ⚠︎ are already used by another app." = "Sneltoetsen met ⚠︎ zijn al in gebruik door een andere app.";
+"Move Up" = "Omhoog";
+"Move Down" = "Omlaag";
+"Settings…" = "Instellingen…";

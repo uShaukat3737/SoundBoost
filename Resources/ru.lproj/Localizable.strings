@@ -57,7 +57,6 @@
 "Hotkeys" = "Горячие клавиши";
 "Show on-screen overlay" = "Показывать индикатор на экране";
 "Play a sound when a hotkey is used" = "Воспроизводить звук при нажатии горячей клавиши";
-"Shortcuts in red are already used by another app." = "Сочетания, выделенные красным, уже используются другим приложением.";
 "Uninstall SoundBoost…" = "Удалить SoundBoost…";
 "Version %@" = "Версия %@";
 "Turn SoundBoost on/off" = "Вкл./выкл. SoundBoost";
@@ -155,5 +154,16 @@
 "Customize…" = "Настроить…";
 
 /* Zen layout */
-"Fold" = "Свернуть";
-"Unfold" = "Развернуть";
+
+/* UI review */
+"Section" = "Раздел";
+"View" = "Вид";
+"Bands" = "Полосы";
+"Speakers" = "Динамики";
+"Delete preset \"%@\"?" = "Удалить пресет «%@»?";
+"Delete profile \"%@\"?" = "Удалить профиль «%@»?";
+"Already used by another app" = "Уже используется другим приложением";
+"Shortcuts marked ⚠︎ are already used by another app." = "Сочетания с ⚠︎ уже используются другим приложением.";
+"Move Up" = "Переместить вверх";
+"Move Down" = "Переместить вниз";
+"Settings…" = "Настройки…";

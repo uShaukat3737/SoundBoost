@@ -57,7 +57,6 @@
 "Hotkeys" = "단축키";
 "Show on-screen overlay" = "화면 오버레이 표시";
 "Play a sound when a hotkey is used" = "단축키 사용 시 사운드 재생";
-"Shortcuts in red are already used by another app." = "빨간색 단축키는 이미 다른 앱에서 사용 중입니다.";
 "Uninstall SoundBoost…" = "SoundBoost 제거…";
 "Version %@" = "버전 %@";
 "Turn SoundBoost on/off" = "SoundBoost 켜기/끄기";
@@ -155,5 +154,16 @@
 "Customize…" = "사용자화…";
 
 /* Zen layout */
-"Fold" = "접기";
-"Unfold" = "펼치기";
+
+/* UI review */
+"Section" = "섹션";
+"View" = "보기";
+"Bands" = "밴드";
+"Speakers" = "스피커";
+"Delete preset \"%@\"?" = "프리셋 \"%@\"을(를) 삭제하겠습니까?";
+"Delete profile \"%@\"?" = "프로파일 \"%@\"을(를) 삭제하겠습니까?";
+"Already used by another app" = "다른 앱에서 이미 사용 중";
+"Shortcuts marked ⚠︎ are already used by another app." = "⚠︎ 표시된 단축키는 다른 앱에서 이미 사용 중입니다.";
+"Move Up" = "위로 이동";
+"Move Down" = "아래로 이동";
+"Settings…" = "설정…";

@@ -16,7 +16,6 @@ struct SoundTab: View {
             OutputSection(model: model)
         }
         .disabled(!model.settings.enabled)
-        .opacity(model.settings.enabled ? 1 : 0.5)
     }
 }
 

@@ -15,7 +15,7 @@ struct SurroundSection: View {
                     Label("3D Surround", systemImage: "dot.radiowaves.left.and.right").font(.headline)
                 }
                 Spacer()
-                Picker("", selection: $surround.speakerType) {
+                Picker("Speakers", selection: $surround.speakerType) {
                     ForEach(SpeakerType.allCases, id: \.self) { Text(LocalizedStringKey($0.title)).tag($0) }
                 }
                 .labelsHidden().fixedSize()
@@ -32,7 +32,6 @@ struct SurroundSection: View {
                 .font(.callout)
             }
             .disabled(!surround.enabled)
-            .opacity(surround.enabled ? 1 : 0.5)
         }
     }
 

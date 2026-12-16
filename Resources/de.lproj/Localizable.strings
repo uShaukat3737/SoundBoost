@@ -57,7 +57,6 @@
 "Hotkeys" = "Tastenkürzel";
 "Show on-screen overlay" = "Bildschirmeinblendung zeigen";
 "Play a sound when a hotkey is used" = "Ton beim Verwenden eines Tastenkürzels abspielen";
-"Shortcuts in red are already used by another app." = "Rot markierte Kurzbefehle werden bereits von einer anderen App verwendet.";
 "Uninstall SoundBoost…" = "SoundBoost deinstallieren …";
 "Version %@" = "Version %@";
 "Turn SoundBoost on/off" = "SoundBoost ein/aus";
@@ -155,5 +154,16 @@
 "Customize…" = "Anpassen …";
 
 /* Zen layout */
-"Fold" = "Einklappen";
-"Unfold" = "Ausklappen";
+
+/* UI review */
+"Section" = "Bereich";
+"View" = "Ansicht";
+"Bands" = "Bänder";
+"Speakers" = "Lautsprecher";
+"Delete preset \"%@\"?" = "Preset \"%@\" löschen?";
+"Delete profile \"%@\"?" = "Profil \"%@\" löschen?";
+"Already used by another app" = "Bereits von einer anderen App verwendet";
+"Shortcuts marked ⚠︎ are already used by another app." = "Mit ⚠︎ markierte Kurzbefehle werden bereits von einer anderen App verwendet.";
+"Move Up" = "Nach oben";
+"Move Down" = "Nach unten";
+"Settings…" = "Einstellungen …";

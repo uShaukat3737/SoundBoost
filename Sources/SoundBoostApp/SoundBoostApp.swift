@@ -8,6 +8,12 @@ struct SoundBoostApp: App {
     var body: some Scene {
         // The UI lives in the status item's popover; SwiftUI needs at least one scene.
         Settings { EmptyView() }
+            .commands {
+                // ⌘, opens the panel's Settings tab instead of this empty window.
+                CommandGroup(replacing: .appSettings) {
+                    Button("Settings…") { delegate.showSettings() }.keyboardShortcut(",")
+                }
+            }
     }
 }
 
@@ -22,5 +28,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         model.showWindow = { [weak statusItem] in statusItem?.show() }
         self.model = model
         self.statusItem = statusItem
+    }
+
+    /// Zen has no Settings tab, so this switches to Advanced.
+    func showSettings() {
+        model?.settings.zenMode = false
+        model?.panelTab = .settings
+        statusItem?.show()
     }
 }

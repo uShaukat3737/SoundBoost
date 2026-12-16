@@ -39,7 +39,7 @@ private struct HotKeySettings: View {
                     .font(.callout)
                 }
                 if !model.hotKeyConflicts.isEmpty {
-                    Text("Shortcuts in red are already used by another app.").font(.caption).foregroundStyle(.red)
+                    Text("Shortcuts marked ⚠︎ are already used by another app.").font(.caption).foregroundStyle(.secondary)
                 }
                 Toggle("Show on-screen overlay", isOn: $model.settings.showOverlay)
                 Toggle("Play a sound when a hotkey is used", isOn: $model.settings.playFeedback)

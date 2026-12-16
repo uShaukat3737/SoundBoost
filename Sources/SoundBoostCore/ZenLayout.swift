@@ -103,6 +103,14 @@ public enum ZenLayout {
         return result
     }
 
+    /// Moves `card` up (negative) or down (positive) by `offset`, for keyboard reordering.
+    public static func moving(_ card: ZenCard, by offset: Int, in cards: [ZenCard]) -> [ZenCard] {
+        guard let index = cards.firstIndex(of: card), cards.indices.contains(index + offset) else { return cards }
+        var result = cards
+        result.swapAt(index, index + offset)
+        return result
+    }
+
     public static func removing(_ card: ZenCard, from cards: [ZenCard]) -> [ZenCard] {
         cards.filter { $0 != card }
     }

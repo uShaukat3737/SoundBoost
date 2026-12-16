@@ -57,7 +57,6 @@
 "Hotkeys" = "ホットキー";
 "Show on-screen overlay" = "画面上に表示";
 "Play a sound when a hotkey is used" = "ホットキー使用時にサウンドを再生";
-"Shortcuts in red are already used by another app." = "赤色のショートカットはほかのアプリで使用されています。";
 "Uninstall SoundBoost…" = "SoundBoostをアンインストール…";
 "Version %@" = "バージョン %@";
 "Turn SoundBoost on/off" = "SoundBoostのオン/オフ";
@@ -155,5 +154,16 @@
 "Customize…" = "カスタマイズ…";
 
 /* Zen layout */
-"Fold" = "折りたたむ";
-"Unfold" = "展開";
+
+/* UI review */
+"Section" = "セクション";
+"View" = "表示";
+"Bands" = "バンド";
+"Speakers" = "スピーカー";
+"Delete preset \"%@\"?" = "プリセット「%@」を削除しますか？";
+"Delete profile \"%@\"?" = "プロファイル「%@」を削除しますか？";
+"Already used by another app" = "ほかのアプリで使用中";
+"Shortcuts marked ⚠︎ are already used by another app." = "⚠︎ の付いたショートカットはほかのアプリで使用中です。";
+"Move Up" = "上へ移動";
+"Move Down" = "下へ移動";
+"Settings…" = "設定…";

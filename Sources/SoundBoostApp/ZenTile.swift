@@ -12,7 +12,7 @@ struct ZenTile: View {
         VStack(alignment: .leading, spacing: 6) { content }
             .padding(8)
             .frame(maxWidth: .infinity, alignment: .topLeading)
-            .background(RoundedRectangle(cornerRadius: Self.corner).fill(.gray.opacity(0.1)))
+            .background(RoundedRectangle(cornerRadius: Self.corner).fill(.quaternary))
             .zenAvailability(card, model: model)
     }
 
@@ -38,7 +38,7 @@ struct ZenTile: View {
             Slider(value: $model.settings.balance, in: AudioSettings.balanceRange).controlSize(.small)
         case .output:
             title()
-            Picker("", selection: $model.settings.outputDeviceUID) {
+            Picker("Output", selection: $model.settings.outputDeviceUID) {
                 Text("System default").tag(String?.none)
                 ForEach(model.devices) { Text($0.name).tag(Optional($0.uid)) }
             }
@@ -62,7 +62,7 @@ struct ZenTile: View {
             Label(LocalizedStringKey(card.title), systemImage: card.icon).lineLimit(1).font(.callout)
             Spacer(minLength: 2)
             if let value { Text(value).font(.caption).monospacedDigit().foregroundStyle(.secondary) }
-            if let isOn { Toggle("", isOn: isOn).toggleStyle(.switch).controlSize(.mini).labelsHidden() }
+            if let isOn { Toggle(LocalizedStringKey(card.title), isOn: isOn).toggleStyle(.switch).controlSize(.mini).labelsHidden() }
         }
     }
 }
@@ -74,18 +74,10 @@ struct ZenSection: View {
     @Binding var expanded: Bool
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Button { expanded.toggle() } label: {
-                HStack {
-                    Label(LocalizedStringKey(card.title), systemImage: card.icon).font(.headline)
-                    Spacer()
-                    Image(systemName: "chevron.right").rotationEffect(.degrees(expanded ? 90 : 0)).foregroundStyle(.secondary)
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .help(expanded ? "Fold" : "Unfold")
-            if expanded { ZenCardView(card: card, model: model) }
+        DisclosureGroup(isExpanded: $expanded) {
+            ZenCardView(card: card, model: model).padding(.top, 4)
+        } label: {
+            Label(LocalizedStringKey(card.title), systemImage: card.icon).font(.headline)
         }
     }
 }
@@ -97,10 +89,19 @@ struct ScreenFitScroll: ViewModifier {
     static let fallbackScreenHeight: CGFloat = 800
 
     @State private var contentHeight: CGFloat = 0
+    @Environment(\.isDetachedWindow) private var isDetachedWindow
 
     func body(content: Content) -> some View {
+        if isDetachedWindow {
+            content.frame(maxWidth: .infinity, alignment: .leading)
+        } else {
+            fitted(content)
+        }
+    }
+
+    private func fitted(_ content: Content) -> some View {
         let screen = NSScreen.main?.visibleFrame.height ?? Self.fallbackScreenHeight
-        ScrollView {
+        return ScrollView {
             content
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
@@ -113,6 +114,6 @@ extension View {
     /// Greys out cards that need SoundBoost on while it's off.
     func zenAvailability(_ card: ZenCard, model: AppModel) -> some View {
         let active = model.settings.enabled || ZenCardView.worksWhileOff.contains(card)
-        return disabled(!active).opacity(active ? 1 : 0.5)
+        return disabled(!active)
     }
 }

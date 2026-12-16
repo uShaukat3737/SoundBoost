@@ -57,7 +57,6 @@
 "Hotkeys" = "快速鍵";
 "Show on-screen overlay" = "顯示螢幕提示";
 "Play a sound when a hotkey is used" = "使用快速鍵時播放聲音";
-"Shortcuts in red are already used by another app." = "紅色的快速鍵已被其他 App 使用。";
 "Uninstall SoundBoost…" = "解除安裝 SoundBoost⋯";
 "Version %@" = "版本 %@";
 "Turn SoundBoost on/off" = "開啟/關閉 SoundBoost";
@@ -155,5 +154,16 @@
 "Customize…" = "自訂⋯";
 
 /* Zen layout */
-"Fold" = "收合";
-"Unfold" = "展開";
+
+/* UI review */
+"Section" = "區段";
+"View" = "顯示方式";
+"Bands" = "頻段";
+"Speakers" = "揚聲器";
+"Delete preset \"%@\"?" = "刪除預設組「%@」？";
+"Delete profile \"%@\"?" = "刪除描述檔「%@」？";
+"Already used by another app" = "已被其他 App 使用";
+"Shortcuts marked ⚠︎ are already used by another app." = "標有 ⚠︎ 的快捷鍵已被其他 App 使用。";
+"Move Up" = "上移";
+"Move Down" = "下移";
+"Settings…" = "設定…";

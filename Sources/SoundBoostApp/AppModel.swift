@@ -30,6 +30,8 @@ final class AppModel {
     var autoEQCatalog: AutoEQCatalog?
     var headphoneListState = HeadphoneListState.notLoaded
     var audioApps: [AudioApp] = []
+    /// The Advanced-mode tab; here so ⌘, can open Settings.
+    var panelTab = PanelTab.sound
     @ObservationIgnored var audioGroups: [String: [AudioProcess]] = [:]
     @ObservationIgnored var appTimer: Timer?
     @ObservationIgnored var savedEQ: SavedEQ?

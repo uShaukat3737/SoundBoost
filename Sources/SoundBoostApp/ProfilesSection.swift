@@ -5,6 +5,7 @@ import SwiftUI
 struct ProfilesSection: View {
     @Bindable var model: AppModel
     @State private var name = ""
+    @State private var deleting: AudioProfile?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -14,7 +15,7 @@ struct ProfilesSection: View {
                     Text(profile.name)
                     Spacer()
                     Button("Load") { model.loadProfile(profile) }.controlSize(.small)
-                    Button("Delete") { model.deleteProfile(named: profile.name) }.controlSize(.small)
+                    Button("Delete") { deleting = profile }.controlSize(.small)
                 }
             }
             HStack {
@@ -22,6 +23,13 @@ struct ProfilesSection: View {
                 Button("Save current", action: save).disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
             }
         }
+        .confirmationDialog("Delete profile \"\(deleting?.name ?? "")\"?", isPresented: isDeleting, presenting: deleting) { profile in
+            Button("Delete", role: .destructive) { model.deleteProfile(named: profile.name) }
+        }
+    }
+
+    private var isDeleting: Binding<Bool> {
+        Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })
     }
 
     private func save() {
@@ -41,7 +49,7 @@ struct ProfileMenu: View {
                     Button(profile.name) { model.loadProfile(profile) }
                 }
             } label: {
-                Image(systemName: "person.crop.circle")
+                Label("Audio Profiles", systemImage: "person.crop.circle").labelStyle(.iconOnly)
             }
             .menuStyle(.borderlessButton)
             .fixedSize()

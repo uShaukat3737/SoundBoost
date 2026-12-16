@@ -21,8 +21,13 @@ struct HotKeyRecorder: View {
             }
             .controlSize(.small)
             .help("Click, then press the new key combination. Esc cancels.")
+            if model.hotKeyConflicts.contains(action) {
+                Label("Already used by another app", systemImage: "exclamationmark.triangle.fill")
+                    .labelStyle(.iconOnly).foregroundStyle(.yellow)
+                    .help("Already used by another app")
+            }
             if model.settings.hotkeys[action.rawValue] != nil {
-                Button { model.settings.hotkeys[action.rawValue] = nil } label: { Image(systemName: "arrow.uturn.backward") }
+                Button { model.settings.hotkeys[action.rawValue] = nil } label: { Label("Reset to the default shortcut", systemImage: "arrow.uturn.backward").labelStyle(.iconOnly) }
                     .buttonStyle(.borderless).controlSize(.small)
                     .help("Reset to the default shortcut")
             }

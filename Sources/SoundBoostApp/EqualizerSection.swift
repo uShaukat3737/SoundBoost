@@ -5,18 +5,19 @@ struct EqualizerSection: View {
     static let sliderHeight: CGFloat = 110
     static let bandWidth: CGFloat = 30
     static let narrowBandWidth: CGFloat = 11
-    /// In 31-band mode only every third frequency is labelled.
-    static let narrowLabelEvery = 3
+    /// In 31-band mode only every sixth frequency is labelled, so labels stay readable (tooltips name the rest).
+    static let narrowLabelEvery = 6
 
     @Bindable var model: AppModel
     @State private var newPresetName: String?
+    @State private var confirmingDelete = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Toggle(isOn: $model.settings.eqEnabled) { SectionTitle(text: "Equalizer") }
                 Spacer()
-                Picker("", selection: $model.settings.eqMode) {
+                Picker("Bands", selection: $model.settings.eqMode) {
                     Text(verbatim: "10").tag(EQMode.ten)
                     Text(verbatim: "31").tag(EQMode.thirtyOne)
                 }
@@ -31,7 +32,9 @@ struct EqualizerSection: View {
                 }
             }
             .disabled(!model.settings.eqEnabled)
-            .opacity(model.settings.eqEnabled ? 1 : 0.5)
+        }
+        .confirmationDialog("Delete preset \"\(model.settings.presetName)\"?", isPresented: $confirmingDelete) {
+            Button("Delete", role: .destructive) { model.deleteSelectedPreset() }
         }
     }
 
@@ -52,7 +55,7 @@ struct EqualizerSection: View {
             Divider()
             Button("Save current as preset…") { newPresetName = "" }
             if model.isCustomPresetSelected {
-                Button("Delete \"\(model.settings.presetName)\"", role: .destructive) { model.deleteSelectedPreset() }
+                Button("Delete \"\(model.settings.presetName)\"", role: .destructive) { confirmingDelete = true }
             }
         }
         .fixedSize()
@@ -75,8 +78,6 @@ struct EqualizerSection: View {
 }
 
 private struct BandSlider: View {
-    static let narrowFontSize: CGFloat = 7
-
     let band: Int
     let frequency: Float
     let narrow: Bool
@@ -92,7 +93,7 @@ private struct BandSlider: View {
                 .frame(width: EqualizerSection.sliderHeight)
                 .rotationEffect(.degrees(-90))
                 .frame(width: width, height: EqualizerSection.sliderHeight)
-            Text(showLabel ? label : " ").font(narrow ? .system(size: Self.narrowFontSize) : .caption2)
+            Text(showLabel ? label : " ").font(.caption2)
                 .foregroundStyle(.secondary).fixedSize()
         }
         .frame(width: width)

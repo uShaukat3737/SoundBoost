@@ -23,18 +23,22 @@ struct SoundTab: View {
 struct BoostSection: View {
     @Binding var boostDB: Float
 
+    /// The slider moves in VLC-style percent; the setting stays in dB.
+    private var percent: Binding<Float> {
+        Binding(get: { AudioSettings.boostPercent(db: boostDB) },
+                set: { boostDB = AudioSettings.boostDB(percent: $0) })
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 SectionTitle(text: "Volume boost")
                 Spacer()
-                Text(String(format: "+%.1f dB", boostDB)).monospacedDigit().foregroundStyle(.secondary)
+                Text(verbatim: "\(Int(percent.wrappedValue.rounded()))%").monospacedDigit().foregroundStyle(.secondary)
             }
-            Slider(value: $boostDB, in: AudioSettings.boostRange) {
-                EmptyView()
-            } minimumValueLabel: {
+            HStack {
                 Image(systemName: "speaker.fill")
-            } maximumValueLabel: {
+                Slider(value: percent, in: AudioSettings.boostPercentRange)
                 Image(systemName: "speaker.wave.3.fill")
             }
         }

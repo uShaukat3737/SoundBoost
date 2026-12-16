@@ -16,7 +16,7 @@ extension AppModel {
             overlay.show(icon: settings.enabled ? "speaker.wave.3.fill" : "speaker.slash.fill",
                          title: settings.enabled ? String(localized: "SoundBoost on") : String(localized: "SoundBoost off"), level: nil)
         case .boostUp, .boostDown:
-            overlay.show(icon: "speaker.wave.3.fill", title: String(format: String(localized: "Boost +%.1f dB"), settings.boostDB), level: boostLevel)
+            overlay.show(icon: "speaker.wave.3.fill", title: String(format: String(localized: "Boost %d%%"), Int(AudioSettings.boostPercent(db: settings.boostDB).rounded())), level: boostLevel)
         case .toggleEQ:
             overlay.show(icon: "slider.vertical.3", title: settings.eqEnabled ? String(localized: "Equalizer on") : String(localized: "Equalizer off"), level: nil)
         case .nextPreset:

@@ -67,7 +67,7 @@
 "Next EQ preset" = "下一個等化器預設組";
 "SoundBoost on" = "SoundBoost 已開啟";
 "SoundBoost off" = "SoundBoost 已關閉";
-"Boost +%.1f dB" = "增強 +%.1f dB";
+"Boost %d%%" = "增強 %d%%";
 "Equalizer on" = "等化器已開啟";
 "Equalizer off" = "等化器已關閉";
 "No custom presets to export yet." = "尚無可輸出的自訂預設組。";

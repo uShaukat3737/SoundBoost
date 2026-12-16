@@ -63,3 +63,21 @@ import Testing
     #expect(p.preamp == HeadphoneProfile.preampRange.lowerBound)
     #expect(p.filters.allSatisfy { $0.frequency == 20_000 && $0.gain == 0 && $0.q == ParametricFilter.qRange.lowerBound })
 }
+
+@Test func boostPercentMatchesVLCScaleAndClampsOutOfRange() {
+    #expect(AudioSettings.boostDB(percent: 100) == 0)
+    #expect(abs(AudioSettings.boostDB(percent: 200) - 18.06) < 0.01)            // VLC 200%: 2³ = 8× level
+    #expect(AudioSettings.boostDB(percent: 200) == AudioSettings.boostRange.upperBound)
+    #expect(AudioSettings.boostDB(percent: 50) == 0)                             // below 100%: no boost
+    #expect(AudioSettings.boostDB(percent: 500) == AudioSettings.boostRange.upperBound)
+    #expect(AudioSettings.boostDB(percent: .nan) == 0)
+}
+
+@Test func boostPercentRoundTripsAndClampsOutOfRange() {
+    #expect(AudioSettings.boostPercent(db: 0) == 100)
+    #expect(AudioSettings.boostPercent(db: AudioSettings.boostRange.upperBound) == 200)
+    #expect(abs(AudioSettings.boostPercent(db: AudioSettings.boostDB(percent: 150)) - 150) < 0.01)
+    #expect(AudioSettings.boostPercent(db: -10) == 100)
+    #expect(AudioSettings.boostPercent(db: 99) == 200)
+    #expect(AudioSettings.boostPercent(db: .nan) == 100)
+}

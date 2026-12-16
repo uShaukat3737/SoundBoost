@@ -67,7 +67,7 @@
 "Next EQ preset" = "Nächste EQ-Voreinstellung";
 "SoundBoost on" = "SoundBoost ein";
 "SoundBoost off" = "SoundBoost aus";
-"Boost +%.1f dB" = "Boost +%.1f dB";
+"Boost %d%%" = "Boost %d%%";
 "Equalizer on" = "Equalizer ein";
 "Equalizer off" = "Equalizer aus";
 "No custom presets to export yet." = "Noch keine eigenen Voreinstellungen zum Exportieren.";

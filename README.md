@@ -10,7 +10,7 @@ No account, no tracking, no ads. Your audio never leaves your Mac.
 
 ## Features
 
-- **Volume boost** up to +15 dB with a limiter, so it gets louder without distorting
+- **Volume boost** up to 200% (like VLC) with a limiter, so it gets louder without distorting
 - **Equalizer:** 10 or 31 bands, 12 built-in presets, your own presets (import/export), preamp
 - **Headphone EQ:** search thousands of headphone models and correct their sound
   (from the open-source AutoEq project), or import an AutoEq `ParametricEQ.txt`

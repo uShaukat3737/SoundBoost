@@ -7,7 +7,7 @@ the menu bar. Written from scratch with no third-party dependencies.
 
 - System-wide audio capture with Core Audio process taps (macOS 14.2+), so no
   kernel extension or virtual driver is needed
-- Volume boost (0 to +15 dB) feeding an always-on peak limiter, so it doesn't clip
+- Volume boost (up to 200%, VLC-style) feeding an always-on peak limiter, so it doesn't clip
 - 10-band EQ (32 Hz to 16 kHz, ±12 dB) with built-in presets
 - Effects: Night Mode, Ambience, Spatial, Pitch, Reverb, Delay, Stereo Width, Balance
 - Output device picker ("System default" follows macOS)

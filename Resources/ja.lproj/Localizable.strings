@@ -67,7 +67,7 @@
 "Next EQ preset" = "次のEQプリセット";
 "SoundBoost on" = "SoundBoostオン";
 "SoundBoost off" = "SoundBoostオフ";
-"Boost +%.1f dB" = "ブースト +%.1f dB";
+"Boost %d%%" = "ブースト %d%%";
 "Equalizer on" = "イコライザオン";
 "Equalizer off" = "イコライザオフ";
 "No custom presets to export yet." = "書き出せるカスタムプリセットはまだありません。";

@@ -1,3 +1,4 @@
+import Foundation
 /// An on/off effect with a 0...1 intensity.
 public struct EffectSetting: Codable, Equatable, Sendable {
     public var enabled: Bool
@@ -22,13 +23,26 @@ public struct AudioSettings: Codable, Equatable, Sendable {
         20, 25, 31.5, 40, 50, 63, 80, 100, 125, 160, 200, 250, 315, 400, 500, 630,
         800, 1_000, 1_250, 1_600, 2_000, 2_500, 3_150, 4_000, 5_000, 6_300, 8_000, 10_000, 12_500, 16_000, 20_000,
     ]
-    public static let boostRange: ClosedRange<Float> = 0...15
+    /// VLC-style percent: level = (percent / 100)³, so 200% is 8× the level (+18.06 dB).
+    static let percentDBPerDecade: Float = 60
+    public static let boostPercentRange: ClosedRange<Float> = 100...200
+    public static let boostRange: ClosedRange<Float> = 0...(percentDBPerDecade * log10(2))
     public static let eqGainRange: ClosedRange<Float> = -12...12
     public static let pitchRange: ClosedRange<Float> = -12...12
     public static let balanceRange: ClosedRange<Float> = -1...1
     public static let preampRange: ClosedRange<Float> = -12...12
     public static let appVolumeRange: ClosedRange<Float> = 0...1.5
     static let maxAppSettings = 200
+
+    public static func boostDB(percent: Float) -> Float {
+        let p = percent.isNaN ? boostPercentRange.lowerBound : clamp(percent, to: boostPercentRange)
+        return clamp(percentDBPerDecade * log10(p / 100), to: boostRange)
+    }
+
+    public static func boostPercent(db: Float) -> Float {
+        let d = db.isNaN ? boostRange.lowerBound : clamp(db, to: boostRange)
+        return clamp(100 * pow(10, d / percentDBPerDecade), to: boostPercentRange)
+    }
 
     public var enabled = true
     public var boostDB: Float = 6

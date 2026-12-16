@@ -4,7 +4,7 @@ A free menu bar app that makes **everything your Mac plays louder and better**: 
 boost past 100%, a 10- or 31-band equalizer, headphone correction, 3D Surround, effects,
 and volume per app.
 
-Click the speaker icon in your menu bar to open it, or press **⌃⌘O** from any app.
+Click the SoundBoost icon (sliders between two curved lines) in your menu bar to open it, or press **⌃⌘O** from any app.
 
 No account, no tracking, no ads. Your audio never leaves your Mac.
 

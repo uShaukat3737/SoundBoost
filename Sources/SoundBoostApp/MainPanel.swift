@@ -9,6 +9,7 @@ enum PanelTab: String, CaseIterable, Identifiable {
 
 struct MainPanel: View {
     static let width: CGFloat = 420
+    static let headerIconSize: CGFloat = 30
 
     @Bindable var model: AppModel
     @State private var tab = PanelTab.sound
@@ -51,7 +52,7 @@ struct MainPanel: View {
 
     private var header: some View {
         HStack {
-            Image(systemName: "speaker.wave.3.fill").font(.title2).foregroundStyle(.tint)
+            Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: Self.headerIconSize, height: Self.headerIconSize)
             Text("SoundBoost").font(.title2.bold())
             Spacer()
             Picker("", selection: $model.settings.zenMode) {

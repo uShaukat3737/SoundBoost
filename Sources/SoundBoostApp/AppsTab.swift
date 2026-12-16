@@ -11,7 +11,12 @@ struct AppsTab: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            SectionTitle(text: "App volume")
+            HStack {
+                SectionTitle(text: "App volume")
+                Spacer()
+                Button("Reset") { model.settings.appVolumes = [:] }
+                    .controlSize(.small).disabled(model.settings.appVolumes.isEmpty)
+            }
             Toggle("Switch EQ preset with the playing app", isOn: $model.settings.autoSwitchEQ)
             if model.audioApps.isEmpty {
                 Text("No apps are using audio right now.").font(.callout).foregroundStyle(.secondary)

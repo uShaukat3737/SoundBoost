@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.soundboost</string>
+    <key>CFBundleName</key><string>SoundBoost</string>
+    <key>CFBundleDisplayName</key><string>SoundBoost</string>
+    <key>CFBundleExecutable</key><string>SoundBoost</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.5.1</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>15.0</string>
+    <key>LSUIElement</key><true/>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string><string>de</string><string>es</string><string>fr</string><string>it</string><string>ja</string>
+        <string>ko</string><string>nl</string><string>pt</string><string>ru</string><string>zh-Hans</string><string>zh-Hant</string>
+    </array>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>SoundBoost processes your Mac's audio to boost volume and apply EQ and effects. Audio never leaves your Mac.</string>
+</dict>
+</plist>

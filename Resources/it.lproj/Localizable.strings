@@ -67,8 +67,7 @@
 "Next EQ preset" = "Preset EQ successivo";
 "SoundBoost on" = "SoundBoost attivo";
 "SoundBoost off" = "SoundBoost disattivato";
-"Boost +%.1f dB" = "Amplificazione +%.1f dB";
-"Sound is limited above +%.1f dB" = "Il suono viene limitato oltre +%.1f dB";
+"Boost %d%%" = "Amplificazione %d%%";
 "Equalizer on" = "Equalizzatore attivo";
 "Equalizer off" = "Equalizzatore disattivato";
 "No custom presets to export yet." = "Ancora nessun preset personalizzato da esportare.";

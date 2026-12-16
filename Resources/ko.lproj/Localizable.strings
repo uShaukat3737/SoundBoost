@@ -67,8 +67,7 @@
 "Next EQ preset" = "다음 EQ 프리셋";
 "SoundBoost on" = "SoundBoost 켬";
 "SoundBoost off" = "SoundBoost 끔";
-"Boost +%.1f dB" = "증폭 +%.1f dB";
-"Sound is limited above +%.1f dB" = "+%.1f dB 이상에서는 소리가 제한됩니다";
+"Boost %d%%" = "증폭 %d%%";
 "Equalizer on" = "이퀄라이저 켬";
 "Equalizer off" = "이퀄라이저 끔";
 "No custom presets to export yet." = "아직 내보낼 사용자 설정 프리셋이 없습니다.";

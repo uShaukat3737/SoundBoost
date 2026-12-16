@@ -15,7 +15,7 @@ struct ZenCardView: View {
 
     @ViewBuilder private var content: some View {
         switch card {
-        case .boost: BoostSection(boostDB: $model.settings.boostDB, headroomDB: { model.engine.headroomDB })
+        case .boost: BoostSection(boostDB: $model.settings.boostDB)
         case .preamp: PreampRow(preampDB: $model.settings.preampDB)
         case .equalizer: EqualizerSection(model: model)
         case .headphones: HeadphoneSection(model: model)

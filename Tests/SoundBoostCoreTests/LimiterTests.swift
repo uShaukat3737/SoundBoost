@@ -47,41 +47,6 @@ private func quietPeakAfterSpike(seconds: Double, quiet: Float = 0.1, spike: Flo
     #expect(abs(peak(left[(left.count - 4_800)...]) - 0.1 * Limiter.ceiling / 2) < 0.01)
 }
 
-private func headroom(afterAmplitude amplitude: Float) -> Float? {
-    let limiter = Limiter(sampleRate: rate)
-    let signal = sine(440, amplitude: amplitude, frames: 4_800)
-    _ = process(signal, signal) { limiter.process(left: $0, right: $1, frames: $2) }
-    return limiter.headroomDB
-}
-
-@Test func limiterKeepsTheLastHeadroomThroughSilence() throws {
-    let limiter = Limiter(sampleRate: rate)
-    let signal = sine(440, amplitude: 0.49, frames: 4_800) + [Float](repeating: 0, count: Int(rate) * 4)
-    let block = 512
-    _ = process(signal, signal) { left, right, frames in
-        for start in stride(from: 0, to: frames, by: block) {
-            limiter.process(left: left + start, right: right + start, frames: min(block, frames - start))
-        }
-    }
-    #expect(abs(try #require(limiter.headroomDB) - 6.02) < 0.05)
-}
-
-@Test func limiterReportsHeadroomBeforeTheCeilingAndNothingForSilence() throws {
-    #expect(abs(try #require(headroom(afterAmplitude: 0.49)) - 6.02) < 0.05)     // room to spare
-    #expect(abs(try #require(headroom(afterAmplitude: 1.96)) + 6.02) < 0.05)     // already 6 dB over
-    #expect(headroom(afterAmplitude: 0) == nil)                                   // silence: no reading
-    #expect(Limiter(sampleRate: rate).headroomDB == nil)                          // nothing played yet
-}
-
-@Test func limitMarkerSitsWhereBoostStartsBeingLimited() {
-    let range = AudioSettings.boostRange
-    #expect(Limiter.limitPoint(boostDB: 6, headroomDB: 2, in: range) == 8)          // 2 dB more is fine
-    #expect(Limiter.limitPoint(boostDB: 10, headroomDB: -4, in: range) == 6)        // already 4 dB over
-    #expect(Limiter.limitPoint(boostDB: 3, headroomDB: -9, in: range) == 0)         // limited even unboosted
-    #expect(Limiter.limitPoint(boostDB: 6, headroomDB: 20, in: range) == 15)        // beyond the slider: its end
-    #expect(Limiter.limitPoint(boostDB: 6, headroomDB: nil, in: range) == 0)        // no reading yet: the Mac's own max
-}
-
 @Test func aLongExplosionKeepsTheSoundDownUntilThreeSecondsAfterItEnds() {
     let limiter = Limiter(sampleRate: rate)
     let second = Int(rate)

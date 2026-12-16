@@ -52,7 +52,7 @@ Each effect has an on/off switch and an amount slider.
 ### Apps and setups
 
 - **Per-app volume:** set each app's volume from 0 to 150% (for example, a quiet browser
-  tab louder than your music).
+  tab louder than your music). **Reset** puts every app back to 100%.
 - **EQ that switches with the app:** give an app its own EQ preset; it switches in when that
   app plays.
 - **Audio Profiles:** save your whole setup (boost, EQ, effects, surround) under a name like

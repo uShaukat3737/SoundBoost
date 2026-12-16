@@ -42,10 +42,8 @@ struct BoostSection: View {
                         .overlay { LimitMarker(limitDB: limit) }
                     Image(systemName: "speaker.wave.3.fill")
                 }
-                if let limit {
-                    Text(String(format: String(localized: "Sound is limited above +%.1f dB"), limit))
-                        .font(.caption).foregroundStyle(.orange)
-                }
+                Text(String(format: String(localized: "Sound is limited above +%.1f dB"), limit))
+                    .font(.caption).foregroundStyle(.orange)
             }
         }
     }
@@ -57,18 +55,16 @@ struct LimitMarker: View {
     static let knobInset: CGFloat = 10      // the slider track starts and ends half a knob in
     static let size = CGSize(width: 2, height: 18)
 
-    let limitDB: Float?
+    let limitDB: Float
 
     var body: some View {
         GeometryReader { geometry in
-            if let limitDB {
-                let range = AudioSettings.boostRange
-                let fraction = CGFloat((limitDB - range.lowerBound) / (range.upperBound - range.lowerBound))
-                let x = Self.knobInset + fraction * (geometry.size.width - 2 * Self.knobInset)
-                Capsule().fill(.orange)
-                    .frame(width: Self.size.width, height: Self.size.height)
-                    .position(x: x, y: geometry.size.height / 2)
-            }
+            let range = AudioSettings.boostRange
+            let fraction = CGFloat((limitDB - range.lowerBound) / (range.upperBound - range.lowerBound))
+            let x = Self.knobInset + fraction * (geometry.size.width - 2 * Self.knobInset)
+            Capsule().fill(.orange)
+                .frame(width: Self.size.width, height: Self.size.height)
+                .position(x: x, y: geometry.size.height / 2)
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)

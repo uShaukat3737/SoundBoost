@@ -34,11 +34,8 @@ public final class SystemAudioEngine: @unchecked Sendable {
 
     public var isRunning: Bool { procID != nil }
 
-    /// The limiter's headroom for what's playing (see `Limiter.headroomDB`); nil when stopped or asleep.
-    public var headroomDB: Float? {
-        guard let context, !context.isSleeping else { return nil }
-        return context.chain.limiter.headroomDB
-    }
+    /// The limiter's headroom for what's playing (see `Limiter.headroomDB`); nil when stopped.
+    public var headroomDB: Float? { context?.chain.limiter.headroomDB }
 
     /// Starts processing into `outputUID`, or the system default output when nil or missing.
     public func start(outputUID: String?, settings: AudioSettings, appTaps: [AppTap] = []) throws {

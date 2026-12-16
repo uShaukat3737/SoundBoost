@@ -17,3 +17,55 @@ import Testing
     let (nl, _) = process([.infinity, .nan, 0.5], [0, 0, 0]) { spiky.process(left: $0, right: $1, frames: $2) }
     #expect(nl.allSatisfy { $0.isFinite && abs($0) <= Limiter.ceiling })
 }
+
+/// A spike, then quiet sound for `seconds`: returns the quiet part's peak after limiting.
+private func quietPeakAfterSpike(seconds: Double, quiet: Float = 0.1, spike: Float = 2) -> Float {
+    let limiter = Limiter(sampleRate: rate)
+    let spikeFrames = 480, quietFrames = Int(seconds * rate)
+    let signal = sine(440, amplitude: spike, frames: spikeFrames) + sine(440, amplitude: quiet, frames: quietFrames)
+    let (left, _) = process(signal, signal) { limiter.process(left: $0, right: $1, frames: $2) }
+    return peak(left[(spikeFrames + quietFrames - 4_800)...])   // the last 0.1 s
+}
+
+@Test func limiterHoldsTheCorrectionForThreeSecondsAfterASpike() {
+    let corrected = 0.1 * Limiter.ceiling / 2
+    #expect(abs(quietPeakAfterSpike(seconds: 2.5) - corrected) < 0.01)
+}
+
+@Test func limiterReturnsToTheBoostedLevelAfterTheHold() {
+    let afterHoldAndRelease = Limiter.holdSeconds + Limiter.releaseSeconds * 8
+    #expect(abs(quietPeakAfterSpike(seconds: afterHoldAndRelease) - 0.1) < 0.002)
+}
+
+@Test func aSecondSpikeDuringTheHoldRestartsIt() {
+    let limiter = Limiter(sampleRate: rate)
+    let second = Int(rate)
+    let signal = sine(440, amplitude: 2, frames: 480) + sine(440, amplitude: 0.1, frames: 2 * second)
+        + sine(440, amplitude: 2, frames: 480) + sine(440, amplitude: 0.1, frames: 2 * second)
+    let (left, _) = process(signal, signal) { limiter.process(left: $0, right: $1, frames: $2) }
+    // 4 s after the first spike but 2 s after the second: still corrected.
+    #expect(abs(peak(left[(left.count - 4_800)...]) - 0.1 * Limiter.ceiling / 2) < 0.01)
+}
+
+private func headroom(afterAmplitude amplitude: Float) -> Float? {
+    let limiter = Limiter(sampleRate: rate)
+    let signal = sine(440, amplitude: amplitude, frames: 4_800)
+    _ = process(signal, signal) { limiter.process(left: $0, right: $1, frames: $2) }
+    return limiter.headroomDB
+}
+
+@Test func limiterReportsHeadroomBeforeTheCeilingAndNothingForSilence() throws {
+    #expect(abs(try #require(headroom(afterAmplitude: 0.49)) - 6.02) < 0.05)     // room to spare
+    #expect(abs(try #require(headroom(afterAmplitude: 1.96)) + 6.02) < 0.05)     // already 6 dB over
+    #expect(headroom(afterAmplitude: 0) == nil)                                   // silence: no reading
+    #expect(Limiter(sampleRate: rate).headroomDB == nil)                          // nothing played yet
+}
+
+@Test func limitMarkerSitsWhereBoostStartsBeingLimited() {
+    let range = AudioSettings.boostRange
+    #expect(Limiter.limitPoint(boostDB: 6, headroomDB: 2, in: range) == 8)          // 2 dB more is fine
+    #expect(Limiter.limitPoint(boostDB: 10, headroomDB: -4, in: range) == 6)        // already 4 dB over
+    #expect(Limiter.limitPoint(boostDB: 3, headroomDB: -9, in: range) == 0)         // limited even unboosted
+    #expect(Limiter.limitPoint(boostDB: 6, headroomDB: 20, in: range) == nil)       // beyond the slider
+    #expect(Limiter.limitPoint(boostDB: 6, headroomDB: nil, in: range) == nil)      // silent
+}

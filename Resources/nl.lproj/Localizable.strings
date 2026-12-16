@@ -68,6 +68,7 @@
 "SoundBoost on" = "SoundBoost aan";
 "SoundBoost off" = "SoundBoost uit";
 "Boost +%.1f dB" = "Versterking +%.1f dB";
+"Sound is limited above +%.1f dB" = "Geluid wordt begrensd boven +%.1f dB";
 "Equalizer on" = "Equalizer aan";
 "Equalizer off" = "Equalizer uit";
 "No custom presets to export yet." = "Nog geen eigen voorinstellingen om te exporteren.";

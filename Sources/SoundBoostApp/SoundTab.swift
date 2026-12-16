@@ -6,7 +6,7 @@ struct SoundTab: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            BoostSection(boostDB: $model.settings.boostDB)
+            BoostSection(boostDB: $model.settings.boostDB, headroomDB: { model.engine.headroomDB })
             PreampRow(preampDB: $model.settings.preampDB)
             Divider()
             EqualizerSection(model: model)
@@ -21,23 +21,57 @@ struct SoundTab: View {
 }
 
 struct BoostSection: View {
+    static let refreshSeconds: TimeInterval = 0.25
+
     @Binding var boostDB: Float
+    /// The limiter's live headroom, for the "limited above" marker.
+    var headroomDB: () -> Float? = { nil }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                SectionTitle(text: "Volume boost")
-                Spacer()
-                Text(String(format: "+%.1f dB", boostDB)).monospacedDigit().foregroundStyle(.secondary)
-            }
-            Slider(value: $boostDB, in: AudioSettings.boostRange) {
-                EmptyView()
-            } minimumValueLabel: {
-                Image(systemName: "speaker.fill")
-            } maximumValueLabel: {
-                Image(systemName: "speaker.wave.3.fill")
+        TimelineView(.periodic(from: .now, by: Self.refreshSeconds)) { _ in
+            let limit = Limiter.limitPoint(boostDB: boostDB, headroomDB: headroomDB(), in: AudioSettings.boostRange)
+            VStack(alignment: .leading, spacing: 6) {
+                HStack {
+                    SectionTitle(text: "Volume boost")
+                    Spacer()
+                    Text(String(format: "+%.1f dB", boostDB)).monospacedDigit().foregroundStyle(.secondary)
+                }
+                HStack {
+                    Image(systemName: "speaker.fill")
+                    Slider(value: $boostDB, in: AudioSettings.boostRange)
+                        .overlay { LimitMarker(limitDB: limit) }
+                    Image(systemName: "speaker.wave.3.fill")
+                }
+                if let limit {
+                    Text(String(format: String(localized: "Sound is limited above +%.1f dB"), limit))
+                        .font(.caption).foregroundStyle(.orange)
+                }
             }
         }
+    }
+}
+
+/// A line on the boost slider where what's playing starts being limited. Just an indicator: boosting
+/// past it is fine, the limiter catches the peaks.
+struct LimitMarker: View {
+    static let knobInset: CGFloat = 10      // the slider track starts and ends half a knob in
+    static let size = CGSize(width: 2, height: 18)
+
+    let limitDB: Float?
+
+    var body: some View {
+        GeometryReader { geometry in
+            if let limitDB {
+                let range = AudioSettings.boostRange
+                let fraction = CGFloat((limitDB - range.lowerBound) / (range.upperBound - range.lowerBound))
+                let x = Self.knobInset + fraction * (geometry.size.width - 2 * Self.knobInset)
+                Capsule().fill(.orange)
+                    .frame(width: Self.size.width, height: Self.size.height)
+                    .position(x: x, y: geometry.size.height / 2)
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }
 

@@ -68,6 +68,7 @@
 "SoundBoost on" = "SoundBoost activé";
 "SoundBoost off" = "SoundBoost désactivé";
 "Boost +%.1f dB" = "Amplification +%.1f dB";
+"Sound is limited above +%.1f dB" = "Le son est limité au-delà de +%.1f dB";
 "Equalizer on" = "Égaliseur activé";
 "Equalizer off" = "Égaliseur désactivé";
 "No custom presets to export yet." = "Aucun préréglage personnalisé à exporter pour l’instant.";

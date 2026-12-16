@@ -68,6 +68,7 @@
 "SoundBoost on" = "SoundBoost 已开启";
 "SoundBoost off" = "SoundBoost 已关闭";
 "Boost +%.1f dB" = "增强 +%.1f dB";
+"Sound is limited above +%.1f dB" = "高于 +%.1f dB 时声音会被限制";
 "Equalizer on" = "均衡器已开启";
 "Equalizer off" = "均衡器已关闭";
 "No custom presets to export yet." = "还没有可导出的自定预设。";

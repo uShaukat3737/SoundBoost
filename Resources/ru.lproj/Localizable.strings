@@ -68,6 +68,7 @@
 "SoundBoost on" = "SoundBoost вкл.";
 "SoundBoost off" = "SoundBoost выкл.";
 "Boost +%.1f dB" = "Усиление +%.1f dB";
+"Sound is limited above +%.1f dB" = "Звук ограничивается выше +%.1f дБ";
 "Equalizer on" = "Эквалайзер вкл.";
 "Equalizer off" = "Эквалайзер выкл.";
 "No custom presets to export yet." = "Пока нет пользовательских пресетов для экспорта.";

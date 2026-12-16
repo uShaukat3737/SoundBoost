@@ -81,3 +81,15 @@ private func headroom(afterAmplitude amplitude: Float) -> Float? {
     #expect(Limiter.limitPoint(boostDB: 6, headroomDB: 20, in: range) == 15)        // beyond the slider: its end
     #expect(Limiter.limitPoint(boostDB: 6, headroomDB: nil, in: range) == 0)        // no reading yet: the Mac's own max
 }
+
+@Test func aLongExplosionKeepsTheSoundDownUntilThreeSecondsAfterItEnds() {
+    let limiter = Limiter(sampleRate: rate)
+    let second = Int(rate)
+    let bang = sine(440, amplitude: 2, frames: 480)
+    let rumble = sine(440, amplitude: 1.2, frames: 4 * second)        // quieter, but still over the limit
+    let dialogue = sine(440, amplitude: 0.1, frames: second * 5 / 2)
+    let signal = bang + rumble + dialogue
+    let (left, _) = process(signal, signal) { limiter.process(left: $0, right: $1, frames: $2) }
+    // 2.5 s after the explosion: still at the bang's correction.
+    #expect(abs(peak(left[(left.count - 4_800)...]) - 0.1 * Limiter.ceiling / 2) < 0.01)
+}

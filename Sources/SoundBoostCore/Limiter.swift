@@ -71,8 +71,9 @@ public final class Limiter: @unchecked Sendable {
 
     private func updateGain(level: Float) {
         let allowed = level > Self.ceiling ? Self.ceiling / level : 1
-        if allowed < 1, allowed <= gain {
-            gain = allowed
+        if allowed < 1 {
+            // Anything over the limit keeps the sound down (at the deepest correction so far) and restarts the hold.
+            gain = min(gain, allowed)
             holdRemaining = holdFrames
         } else if holdRemaining > 0 {
             holdRemaining -= 1

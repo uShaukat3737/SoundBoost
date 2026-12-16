@@ -10,21 +10,71 @@ No account, no tracking, no ads. Your audio never leaves your Mac.
 
 ## Features
 
-- **Volume boost** up to 200% (like VLC) with a limiter, so it gets louder without distorting
-- **Equalizer:** 10 or 31 bands, 12 built-in presets, your own presets (import/export), preamp
-- **Headphone EQ:** search thousands of headphone models and correct their sound
-  (from the open-source AutoEq project), or import an AutoEq `ParametricEQ.txt`
-- **3D Surround:** virtual 5.0 speakers around you, for headphones or speakers
-- **Effects:** Night Mode, Ambience, Spatial, Width, Reverb, Delay, Clarity, Multiband,
-  Pitch, Balance, Phase invert
-- **Per-app volume** (0–150%) and an **EQ preset that switches with the app** that's playing
-- **Audio Profiles:** save and switch whole setups ("Movies", "Music", "Calls")
-- **File Boost:** apply your sound to audio and video files
-- **Zen mode:** only the features you use every day, arranged the way you like
-  (Customize… → drag them in). **Advanced** mode shows everything.
-- **Hotkeys** (all re-assignable in Settings) with an on-screen overlay
-- Output device and sample-rate control, start at login, sleep when idle, AirPlay-aware,
-  Touch Bar controls, 12 languages
+### Sound
+
+- **Volume boost:** makes everything louder, from 100% up to 200% (+18 dB, like VLC).
+- **Limiter:** stops the boost from clipping. When a loud spike hits, it turns the sound
+  down just enough, keeps it down for the rest of a loud passage, and eases back 3 s later,
+  so you don't hear it pumping.
+- **Equalizer:** shape the sound by frequency with 10 bands (32 Hz–16 kHz) or a finer
+  31-band mode, ±12 dB per band, plus a preamp to keep loud settings from clipping.
+- **EQ presets:** 12 built in (Flat, Bass Boost, Bass Reducer, Treble Boost, Vocal, Podcast,
+  Rock, Pop, Jazz, Classical, Electronic, Loudness). Save your own, and import or export
+  them as a file to back up or share.
+- **Headphone EQ:** search thousands of headphone models and apply a correction that makes
+  yours sound neutral (curves from the open-source AutoEq project). You can also import an
+  AutoEq `ParametricEQ.txt` file.
+- **Output device and sample rate:** pick which speakers or headphones SoundBoost plays to,
+  and the sample rate they run at.
+
+### Effects
+
+Each effect has an on/off switch and an amount slider.
+
+- **3D Surround:** places five virtual speakers (front left/right, centre, surround
+  left/right) around you. Tuned for headphones, Mac speakers or external speakers, with
+  intensity, bass and a level for each speaker.
+- **Night Mode:** evens out loud and quiet parts, so explosions don't wake anyone and
+  dialogue stays clear at low volume.
+- **Ambience:** a light, short room reflection that makes dry audio feel less flat.
+- **Spatial:** widens the stereo picture with a short delay on the sides only; voices and
+  anything in the centre stay put.
+- **Width:** makes stereo narrower (towards mono) or wider.
+- **Reverb:** a larger hall-style echo.
+- **Delay:** a repeating echo (a quarter second apart).
+- **Clarity:** lifts presence and treble so speech and detail cut through.
+- **Multiband:** compresses bass, mids and treble separately for a fuller, louder sound
+  without one range taking over.
+- **Pitch:** shifts the pitch up or down by up to 12 semitones without changing speed.
+- **Balance:** moves the sound left or right.
+- **Phase invert:** flips the right channel, to fix speakers wired the wrong way round.
+
+### Apps and setups
+
+- **Per-app volume:** set each app's volume from 0 to 150% (for example, a quiet browser
+  tab louder than your music).
+- **EQ that switches with the app:** give an app its own EQ preset; it switches in when that
+  app plays.
+- **Audio Profiles:** save your whole setup (boost, EQ, effects, surround) under a name like
+  "Movies", "Music" or "Calls", and switch with one click.
+- **File Boost:** apply your current sound to audio and video files. The result is saved
+  next to the original, which is never changed. Video is copied without re-encoding; only
+  its sound is processed.
+
+### Everyday use
+
+- **Zen mode:** a calm view with only the features you use every day. Click **Customize…**
+  and drag features in and out to arrange them. **Advanced** mode shows everything.
+- **Hotkeys:** control SoundBoost from any app (table below). Every shortcut can be changed
+  in Settings, and a small on-screen overlay shows what changed.
+- **Start at login:** SoundBoost is ready when your Mac starts.
+- **Sleep when idle:** effects pause after 30 s of silence to save battery, and wake up
+  instantly when sound plays.
+- **AirPlay-aware:** pauses while you play to AirPlay and resumes when you switch back.
+- **Safe off switch:** turn SoundBoost off or quit it and normal audio comes straight back.
+- **Touch Bar controls** on Macs that have one.
+- **12 languages:** English, German, Spanish, French, Italian, Japanese, Korean, Dutch,
+  Portuguese, Russian, and Simplified and Traditional Chinese.
 
 | Hotkey | Action |
 |---|---|

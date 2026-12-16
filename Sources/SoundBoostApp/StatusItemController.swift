@@ -36,7 +36,6 @@ final class StatusItemController {
         let enabled = withObservationTracking { model.settings.enabled } onChange: { [weak self] in
             Task { @MainActor in self?.trackIcon() }
         }
-        let name = enabled ? "speaker.wave.3.fill" : "speaker.slash"
-        item.button?.image = NSImage(systemSymbolName: name, accessibilityDescription: "SoundBoost")
+        item.button?.image = MenuBarIcon.image(enabled: enabled)
     }
 }

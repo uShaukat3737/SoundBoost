@@ -20,4 +20,4 @@ rm -rf /Applications/SoundBoost.app
 cp -R build/SoundBoost.app /Applications/
 
 open /Applications/SoundBoost.app
-echo "Done. SoundBoost is running: look for the speaker icon in your menu bar."
+echo "Done. SoundBoost is running: look for its icon (sliders between two curved lines) in your menu bar."
